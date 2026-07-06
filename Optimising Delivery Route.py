@@ -1,8 +1,23 @@
 import math
 import heapq
 
+#Heap Functions
+
+def push(heap, item):
+    heapq.heappush(heap, item)
+
+def pop(heap):
+    return heapq.heappop(heap)
+
+def peek(heap):
+    return heap[0] if heap else None
+
+#Distance Function
+
 def distance(a, b):
     return math.sqrt((b[1] - a[1]) ** 2 + (b[2] - a[2]) ** 2)
+
+#Nearest Neighbour Algorithm
 
 def nearest_neighbour(terminal, deliveries):
     route = [terminal]
@@ -14,33 +29,54 @@ def nearest_neighbour(terminal, deliveries):
         heap = []
 
         for stop in unvisited:
-            heapq.heappush(heap, (distance(current, stop), stop))
+            push(heap, (distance(current, stop), stop))
 
-        dist, nearest = heapq.heappop(heap)
+        nearest = peek(heap)
+        print(f"\nNearest delivery: {nearest[1][0]} ({nearest[0]:.2f} km away)")
 
-        route.append(nearest)
+        dist, next_stop = pop(heap)
+
+        route.append(next_stop)
         total += dist
-        unvisited.remove(nearest)
-        current = nearest
+        unvisited.remove(next_stop)
+        current = next_stop
 
     total += distance(current, terminal)
     route.append(terminal)
 
     return route, total
 
-terminal = ("Terminal", 0, 0)
+#Main Program
 
-deliveries = [
-    ("Shop A", 2, 3),
-    ("Shop B", 5, 1),
-    ("Shop C", 1, 5),
-    ("Shop D", 6, 4)
-]
+print("      DELIVERY ROUTE PLANNER")
+
+print("\nTerminal location: Stockholm (0 km, 0 km)")
+
+terminal = ("Stockholm", 0, 0)
+
+deliveries = []
+
+num_deliveries = int(input("\nHow many delivery locations are there today? "))
+
+for i in range(num_deliveries):
+    print(f"\nDelivery Location {i + 1}")
+
+    name = input("Business name: ")
+    x = float(input("X coordinate (km): "))
+    y = float(input("Y coordinate (km): "))
+
+    deliveries.append((name, x, y))
+
+#Calculate Route
 
 route, total = nearest_neighbour(terminal, deliveries)
 
-print("Route:")
-for stop in route:
-    print(stop[0])
+#Display Results
 
-print(f"\nTotal distance: {total:.2f}")
+print("OPTIMISED DELIVERY ROUTE")
+
+for i, stop in enumerate(route, start=1):
+    print(f"{i}. {stop[0]}")
+
+print(f"\nEstimated total journey: {total:.2f} km")
+print("\nRoute successfully generated!")
