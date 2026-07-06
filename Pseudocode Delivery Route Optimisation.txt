@@ -1,0 +1,21 @@
+START
+Set current location to the terminal
+Add terminal to route
+Set total distance to 0
+Set unvisited to all delivery locations
+WHILE there are still unvisited delivery locations
+    Create an empty min-heap
+    FOR each stop in unvisited
+        Calculate distance from current location to stop
+        Add (distance, stop) to the heap
+    END FOR
+    Remove the smallest entry from the heap as nearest
+    Add nearest stop to route
+    Add distance to total distance
+    Remove nearest from unvisited
+    Set current location to nearest
+END WHILE
+Add distance from current location back to terminal
+Add terminal to route
+Display final route and total distance
+END
