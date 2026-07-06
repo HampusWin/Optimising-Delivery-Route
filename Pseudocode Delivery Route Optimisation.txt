@@ -1,21 +1,43 @@
 START
-Set current location to the terminal
+
+Set terminal to Stockholm at coordinates (0,0)
+Create an empty deliveries list
+
+Ask user how many delivery locations there are
+
+FOR each delivery location
+    Ask user for business name
+    Ask user for x coordinate in km
+    Ask user for y coordinate in km
+    Add delivery to deliveries list
+END FOR
+
+Set current location to terminal
 Add terminal to route
 Set total distance to 0
 Set unvisited to all delivery locations
+
 WHILE there are still unvisited delivery locations
     Create an empty min-heap
+
     FOR each stop in unvisited
         Calculate distance from current location to stop
-        Add (distance, stop) to the heap
+        Push distance and stop into the heap
     END FOR
-    Remove the smallest entry from the heap as nearest
-    Add nearest stop to route
+
+    Peek at the nearest delivery
+    Pop the nearest delivery from the heap
+
+    Add nearest delivery to route
     Add distance to total distance
-    Remove nearest from unvisited
-    Set current location to nearest
+    Remove nearest delivery from unvisited
+    Set current location to nearest delivery
 END WHILE
+
 Add distance from current location back to terminal
 Add terminal to route
-Display final route and total distance
+
+Display final route
+Display total distance in km
+
 END
