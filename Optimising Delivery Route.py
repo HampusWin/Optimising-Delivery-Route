@@ -1,7 +1,7 @@
 import math
 import heapq
 
-#Heap Functions
+# Heap Functions
 
 def push(heap, item):
     heapq.heappush(heap, item)
@@ -12,12 +12,31 @@ def pop(heap):
 def peek(heap):
     return heap[0] if heap else None
 
-#Distance Function
+# Distance Function
 
 def distance(a, b):
     return math.sqrt((b[1] - a[1]) ** 2 + (b[2] - a[2]) ** 2)
 
-#Nearest Neighbour Algorithm
+# Input Validation Functions
+
+def get_int(prompt):
+    while True:
+        try:
+            value = int(input(prompt))
+            if value > 0:
+                return value
+            print("Please enter a whole number greater than 0.")
+        except ValueError:
+            print("Invalid input. Please enter a whole number.")
+
+def get_float(prompt):
+    while True:
+        try:
+            return float(input(prompt))
+        except ValueError:
+            print("Invalid input. Please enter a number.")
+
+# Nearest Neighbour Algorithm
 
 def nearest_neighbour(terminal, deliveries):
     route = [terminal]
@@ -46,7 +65,7 @@ def nearest_neighbour(terminal, deliveries):
 
     return route, total
 
-#Main Program
+# Main Program
 
 print("      DELIVERY ROUTE PLANNER")
 
@@ -56,24 +75,27 @@ terminal = ("Stockholm", 0, 0)
 
 deliveries = []
 
-num_deliveries = int(input("\nHow many delivery locations are there today? "))
+# Uses error handling
+num_deliveries = get_int("\nHow many delivery locations are there today? ")
 
 for i in range(num_deliveries):
     print(f"\nDelivery Location {i + 1}")
 
     name = input("Business name: ")
-    x = float(input("X coordinate (km): "))
-    y = float(input("Y coordinate (km): "))
+
+    # Uses error handling
+    x = get_float("X coordinate (km): ")
+    y = get_float("Y coordinate (km): ")
 
     deliveries.append((name, x, y))
 
-#Calculate Route
+# Calculate Route
 
 route, total = nearest_neighbour(terminal, deliveries)
 
-#Display Results
+# Display Results
 
-print("OPTIMISED DELIVERY ROUTE")
+print("\nOPTIMISED DELIVERY ROUTE")
 
 for i, stop in enumerate(route, start=1):
     print(f"{i}. {stop[0]}")
