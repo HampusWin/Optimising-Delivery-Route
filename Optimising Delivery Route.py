@@ -1,7 +1,7 @@
 import math
 import heapq
 
-# Heap Functions
+#Heap Functions
 
 def push(heap, item):
     heapq.heappush(heap, item)
@@ -12,12 +12,12 @@ def pop(heap):
 def peek(heap):
     return heap[0] if heap else None
 
-# Distance Function
+#Distance Function
 
 def distance(a, b):
     return math.sqrt((b[1] - a[1]) ** 2 + (b[2] - a[2]) ** 2)
 
-# Input Validation Functions
+#Input Validation Functions
 
 def get_int(prompt):
     while True:
@@ -36,7 +36,7 @@ def get_float(prompt):
         except ValueError:
             print("Invalid input. Please enter a number.")
 
-# Nearest Neighbour Algorithm
+#Nearest Neighbour Algorithm
 
 def nearest_neighbour(terminal, deliveries):
     route = [terminal]
@@ -65,7 +65,7 @@ def nearest_neighbour(terminal, deliveries):
 
     return route, total
 
-# Main Program
+#Main Program
 
 print("      DELIVERY ROUTE PLANNER")
 
@@ -75,7 +75,7 @@ terminal = ("Stockholm", 0, 0)
 
 deliveries = []
 
-# Uses error handling
+#Uses error handling
 num_deliveries = get_int("\nHow many delivery locations are there today? ")
 
 for i in range(num_deliveries):
@@ -83,17 +83,17 @@ for i in range(num_deliveries):
 
     name = input("Business name: ")
 
-    # Uses error handling
+    #Uses error handling
     x = get_float("X coordinate (km): ")
     y = get_float("Y coordinate (km): ")
 
     deliveries.append((name, x, y))
 
-# Calculate Route
+#Calculate Route
 
 route, total = nearest_neighbour(terminal, deliveries)
 
-# Display Results
+#Display Results
 
 print("\nOPTIMISED DELIVERY ROUTE")
 
